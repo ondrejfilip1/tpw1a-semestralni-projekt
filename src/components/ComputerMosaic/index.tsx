@@ -33,8 +33,9 @@ export default function ComputerMosaic(props: ComputerMosaicProps) {
             <img
               src={src}
               alt={computer.image.alt}
+              width={computer.image.width}
+              height={computer.image.height}
               className="size-full object-contain"
-              loading="lazy"
             />
           </li>
         );

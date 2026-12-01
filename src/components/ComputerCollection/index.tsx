@@ -20,7 +20,7 @@ export default function ComputerCollection(props: ComputerCollectionProps) {
         <div className="flex justify-between items-center gap-base">
           <a
             href={BASE_URL}
-            className="flex items-center text-primary sm:text-lead text-body"
+            className="back-link"
           >
             <ChevronLeft />
             Zpět na úvod

@@ -19,21 +19,26 @@
   }
 }
 
-*::selection {
-  @apply bg-secondary;
-}
-
-body {
-  font-family: "Khand";
-  @apply bg-primary text-primary container mx-auto;
-}
-
 @utility heading-1 {
   @apply text-hero leading-tight tracking-tight text-tertiary font-display text-shadow-primary/10 text-shadow-[-6px_6px_0px];
 }
 
 @utility heading-2 {
   @apply md:text-heading-lg text-heading leading-tight tracking-tight text-tertiary;
+}
+
+@utility offset-shadow {
+  @apply border-primary/50 shadow-[-4px_4px_0px] shadow-primary/50;
+}
+
+@utility heading-3 {
+  @apply text-subheading tracking-normal text-tertiary;
+  --tw-leading: calc(2.25 / 1.875);
+  line-height: calc(2.25 / 1.875);
+}
+
+@utility back-link {
+  @apply flex items-center text-primary sm:text-lead text-body;
 }
 
 @utility duotone {
@@ -53,6 +58,19 @@ body {
 }
 
 @layer base {
+  *::selection {
+    @apply bg-secondary;
+  }
+
+  body {
+    font-family: "Khand";
+    @apply bg-primary text-primary container mx-auto;
+  }
+
+  input[type="text"] {
+    @apply outline-none border-none;
+  }
+
   h1 {
     @apply heading-1;
   }
@@ -64,8 +82,4 @@ body {
     outline: 2px solid theme(colors.tertiary);
     outline-offset: 2px;
   }
-}
-
-input[type="text"] {
-  @apply outline-none border-none;
 }

@@ -32,7 +32,7 @@ export default function ViewToggle(props: ViewToggleProps) {
           type="button"
           aria-pressed={props.view === option.value}
           onClick={() => props.onChange(option.value)}
-          className={`flex items-center gap-tight px-4 py-2 cursor-pointer border transition-colors focus-visible:text-tertiary ${props.view === option.value ? "border-primary/50 shadow-[-4px_4px_0px] shadow-primary/50" : "border-transparent"}`}
+          className={`flex items-center gap-tight px-base py-tight cursor-pointer border transition-colors focus-visible:text-tertiary ${props.view === option.value ? "offset-shadow" : "border-transparent"}`}
         >
           {option.icon}
           <span>{option.label}</span>

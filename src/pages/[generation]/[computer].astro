@@ -36,7 +36,7 @@ const { category, computer } = Astro.props;
       <div class="lg:w-1/2">
         <a
           href={`${BASE_URL}${category.generation}`}
-          class="flex items-center text-primary sm:text-lead text-body mb-wide"
+          class="back-link mb-wide"
           ><ChevronLeft />Zpět do generace</a
         >
         <p class="text-link sm:text-lead text-body">{computer.year}</p>
@@ -45,18 +45,20 @@ const { category, computer } = Astro.props;
       <img
         src={`${BASE_URL}${computer.image.src}`}
         alt={computer.image.alt}
+        width={computer.image.width}
+        height={computer.image.height}
         style={{ viewTransitionName: `computer-${computer.slug}` }}
         class="lg:max-h-124 max-h-84 w-full lg:w-1/2 object-contain"
       />
     </div>
     <div
-      class="sm:text-lead text-body text-justify text-primary flex flex-col gap-base [&_h2]:text-subheading [&_h2]:leading-[calc(2.25/1.875)] [&_h2]:tracking-normal [&_h2]:text-tertiary [&_h2]:mt-base"
+      class="sm:text-lead text-body text-justify text-primary flex flex-col gap-base [&_h2]:heading-3 [&_h2]:mt-base"
       set:html={computer.article.article}
     />
     {
       computer.article.sources.length > 0 && (
         <section class="flex flex-col gap-tight">
-          <h2 class="text-subheading leading-[calc(2.25/1.875)] tracking-normal text-tertiary">Zdroje</h2>
+          <h2 class="heading-3">Zdroje</h2>
           <ul class="list-disc pl-relaxed sm:text-lead text-body">
             {computer.article.sources.map((source) => (
               <li>

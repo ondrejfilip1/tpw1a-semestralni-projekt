@@ -40,6 +40,8 @@ export default function ComputerItem(props: ComputerItemProps) {
           <img
             src={`${BASE_URL}${props.computer.image.src}`}
             alt={props.computer.image.alt}
+            width={props.computer.image.width}
+            height={props.computer.image.height}
             style={{
               viewTransitionName: `computer-${props.computer.slug}`,
             }}

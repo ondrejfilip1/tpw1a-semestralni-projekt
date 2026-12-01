@@ -54,7 +54,7 @@ export default function Header(props: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full md:px-wide px-4 py-base flex justify-between z-20 transition-transform ${show ? "translate-y-0" : "-translate-y-full"}`}
+        className={`fixed top-0 left-0 w-full md:px-wide px-base py-base flex justify-between z-20 transition-transform ${show ? "translate-y-0" : "-translate-y-full"}`}
       >
         <SearchInput items={props.searchItems} />
 
@@ -65,7 +65,7 @@ export default function Header(props: HeaderProps) {
         </nav>
         <button
           type="button"
-          className="flex items-center sm:hidden cursor-pointer"
+          className="relative flex items-center sm:hidden cursor-pointer after:absolute after:-inset-2.5"
           aria-label={open ? "Zavřít menu" : "Otevřít menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -82,7 +82,7 @@ export default function Header(props: HeaderProps) {
         aria-hidden={!open}
         inert={!open}
         onClick={(e) => e.target === e.currentTarget && setOpen(false)}
-        className={`fixed inset-0 z-10 flex flex-col items-start justify-center pl-4 text-center gap-base sm:hidden transition-[opacity,backdrop-filter] duration-250 ${open ? "opacity-100 backdrop-blur-2xl" : "opacity-0 backdrop-blur-none pointer-events-none"}`}
+        className={`fixed inset-0 z-10 flex flex-col items-start justify-center pl-base text-center gap-base sm:hidden transition-[opacity,backdrop-filter] duration-250 ${open ? "opacity-100 backdrop-blur-2xl" : "opacity-0 backdrop-blur-none pointer-events-none"}`}
       >
         {links.map((link) => (
           <div key={link.href} onClick={() => setOpen(false)}>

@@ -30,6 +30,8 @@ export interface Computer {
   image: {
     src: string;
     alt: string;
+    width: number;
+    height: number;
   };
   description: string;
   article: ComputerArticle;

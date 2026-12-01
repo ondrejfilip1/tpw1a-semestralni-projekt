@@ -45,7 +45,7 @@ export default function SearchInput(props: SearchInputProps) {
 
   return (
     <div className="relative" onBlur={handleBlur}>
-      <div className="relative px-4 py-2 border border-transparent focus-within:border-primary/50 focus-within:shadow-[-4px_4px_0px] shadow-primary/50 bg-primary transition-[border-color,box-shadow] duration-300 sm:text-lead text-body">
+      <div className="relative px-base py-tight border border-transparent focus-within:offset-shadow bg-primary transition-[border-color,box-shadow] duration-300 sm:text-lead text-body">
         <input
           className="peer cursor-pointer focus-within:cursor-text"
           type="text"
@@ -64,7 +64,7 @@ export default function SearchInput(props: SearchInputProps) {
         />
         <label
           htmlFor="search"
-          className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-2 peer-focus:opacity-0 peer-not-placeholder-shown:opacity-0 transition-opacity"
+          className="absolute left-base top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-tight peer-focus:opacity-0 peer-not-placeholder-shown:opacity-0 transition-opacity"
         >
           <Search className="size-5" />
           <span>Vyhledat počítač</span>
@@ -74,7 +74,7 @@ export default function SearchInput(props: SearchInputProps) {
       {showResults && (
         <ul
           id="search-results"
-          className="absolute top-full left-0 w-full mt-tight flex flex-col bg-primary border border-primary/50 shadow-[-4px_4px_0px] shadow-primary/50 sm:text-lead text-body"
+          className="absolute top-full left-0 w-full mt-tight flex flex-col bg-primary border offset-shadow sm:text-lead text-body"
         >
           {results.length > 0 ? (
             results.map((value) => (
@@ -84,7 +84,7 @@ export default function SearchInput(props: SearchInputProps) {
               >
                 <a
                   href={value.url}
-                  className="flex justify-between gap-base px-4 py-2 transition-colors focus-visible:outline-offset-[-2px]"
+                  className="flex justify-between gap-base px-base py-tight transition-colors focus-visible:outline-offset-[-2px]"
                 >
                   <span className="truncate">{value.name}</span>
                   <span className="text-tertiary">{value.year}</span>
@@ -92,7 +92,7 @@ export default function SearchInput(props: SearchInputProps) {
               </li>
             ))
           ) : (
-            <li className="px-4 py-2 text-center">Nic nenalezeno</li>
+            <li className="px-base py-tight text-center">Nic nenalezeno</li>
           )}
         </ul>
       )}
